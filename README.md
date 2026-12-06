@@ -1,56 +1,91 @@
-# ReFurnish Home Page
+# ReFurnish
 
-The Home Page is the entry point to ReFurnish, a platform concept for helping
-people find better ways to sell, donate, recycle, or arrange pickup for furniture
-they no longer need.
+ReFurnish is a proposed furniture resale, donation, recycling, and pickup
+platform. It helps people find a useful next step for furniture and appliances
+they no longer need, especially when moving home or relocating.
 
-This repository is scoped to the Home Page module only. Login and registration,
-the marketplace, furniture uploads, requests, dashboards, and administration are
-separate modules and are not documented as part of this page.
+The platform is intended to connect furniture owners with second-hand buyers,
+NGOs and donation centres, furniture recyclers, and local transportation or
+pickup providers.
 
-## Problem
+## The problem
 
-During a move, people may need to get rid of sofas, beds, wardrobes, dining
-tables, appliances, and other bulky items. Selling can take time, donation
-options may be hard to find, disposal can be inconvenient, and transportation
-can be expensive.
+Getting rid of large household items can be difficult:
 
-## Home Page goals
+- Finding a genuine second-hand buyer takes time, and offers may be too low.
+- People may not know which charities or donation centres accept usable items.
+- Convenient municipal collection for bulky furniture may not be available.
+- Moving heavy items requires suitable transport and can add expense.
 
-- Explain how ReFurnish connects furniture owners with second-hand buyers,
-  donation centres and NGOs, recycling partners, and local pickup services.
-- Make the available ways to rehome or recycle furniture easy to understand.
-- Guide visitors toward the appropriate next step, such as exploring the
-  marketplace or offering an item.
-- Introduce the platform's reuse and recycling purpose.
+Items that could be reused or recycled may consequently be left unused or
+disposed of without a suitable recovery option.
 
-## Suggested page content
+## The proposed solution
 
-1. **Header and navigation** — ReFurnish identity and links to the platform's
-   main areas.
-2. **Introductory section** — A concise statement of the service with a clear
-   next-step action.
-3. **Ways to rehome furniture** — Selling, donating, recycling, or arranging
-   pickup.
-4. **How it works** — A brief overview of listing an item and connecting with a
-   suitable buyer, charity, recycler, or pickup provider.
-5. **Furniture categories** — Examples such as sofas, beds, wardrobes, tables,
-   and appliances.
-6. **Sustainability message** — Encourage reuse and responsible recycling.
-7. **Footer** — Relevant site links and contact or support information when
-   available.
+ReFurnish is intended to provide one place to explore ways to pass furniture on.
+Depending on an item's condition and the owner's preference, the platform will
+help guide them toward resale, donation, recycling, or pickup. Buyers and
+community or service partners can participate through their corresponding
+platform areas.
 
-These are content recommendations based on the project brief; they do not
-assert that the features have already been implemented.
+## Platform modules
 
-## Scope
+The planned experience consists of seven main pages or areas:
 
-This module covers the public landing page and its navigation into other
-ReFurnish areas. The destination flows and their functionality belong to their
-respective modules.
+1. **Home Page** — Introduces ReFurnish, explains the available ways to rehome
+   furniture, and guides visitors to the relevant platform area.
+2. **Login & Registration** — Provides account access and registration for
+   platform participants.
+3. **Furniture Marketplace** — Lets visitors discover furniture offered for
+   reuse or resale.
+4. **Upload Furniture** — Gives furniture owners a place to submit an item for
+   resale, donation, recycling, or another supported option.
+5. **Details & Requests** — Presents information about an item and supports
+   requests or follow-up between the people involved.
+6. **User & Partner Dashboard** — Provides a workspace for users and service
+   partners to follow their relevant activity.
+7. **Admin Dashboard** — Provides an administrative area for managing the
+   platform.
+
+These are planned module descriptions based on the project brief; they do not
+claim that every page or capability has already been implemented.
+
+## Intended participants
+
+- **Furniture owners** who are moving or clearing items from their homes.
+- **Second-hand buyers** looking for pre-owned furniture and appliances.
+- **NGOs and donation centres** that accept suitable items.
+- **Furniture recycling companies** that recover usable materials.
+- **Local pickup and transportation providers** that can help move bulky items.
+- **Platform administrators** who oversee platform operations.
+
+## Typical user journey
+
+1. A furniture owner visits ReFurnish and learns about the available options.
+2. They create or access an account, then submit details about an item.
+3. The item is made available to the appropriate buyer or partner pathway.
+4. An interested participant submits a request or arranges follow-up.
+5. The item is collected, reused, donated, or recycled as appropriate.
+
+The exact eligibility rules, request process, payment arrangements, and pickup
+workflow are not specified yet.
+
+## Project goals
+
+- Make furniture resale and donation options easier to discover.
+- Help connect usable items with potential new owners and donation partners.
+- Support responsible recycling for items that cannot be reused.
+- Reduce the effort and uncertainty involved in arranging furniture pickup.
+- Encourage reuse and better end-of-life outcomes for household items.
+
+## Project status
+
+This README describes the ReFurnish project proposal. The implementation
+technology, completed features, and deployment details have not been documented
+in this repository yet.
 
 ## Technology and setup
 
-The technology stack and local run instructions have not yet been provided.
-Add the framework, prerequisites, and start command here once they are
-established in this repository.
+The technology stack and development commands have not been provided. Add the
+framework, prerequisites, installation steps, and run or test commands here
+when they are confirmed.
