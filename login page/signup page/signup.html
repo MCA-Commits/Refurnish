@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ReFurnish | Create Account</title>
+    <link rel="stylesheet" href="signup.css" />
+  </head>
+  <body>
+    <div class="background">
+      <div class="circle circle1"></div>
+      <div class="circle circle2"></div>
+      <div class="circle circle3"></div>
+    </div>
+
+    <div class="floating-icons">
+      <span>🪑</span>
+      <span>🛋️</span>
+      <span>🪴</span>
+      <span>💡</span>
+      <span>🪵</span>
+    </div>
+
+    <header>
+      <a href="#" class="logo">Re<span>Furnish.</span></a>
+      <p>
+        Already have an account?
+        <a href="login.html">Login</a>
+      </p>
+    </header>
+
+    <main class="container">
+      <section class="left-content">
+        <div class="tag">♻ Sustainable Living Starts Here</div>
+
+        <h1>
+          Give Furniture<br />
+          A <span>Second Life.</span>
+        </h1>
+
+        <p>
+          Join a community that believes every piece of furniture deserves
+          another chance.
+        </p>
+
+        <div class="furniture-art">
+          <div class="art-circle"></div>
+          <div class="chair">🪑</div>
+          <div class="plant">🪴</div>
+          <div class="lamp">💡</div>
+        </div>
+
+        <div class="features">
+          <div>✓ Buy pre-loved furniture</div>
+          <div>✓ Sell and donate easily</div>
+          <div>✓ Make a greener tomorrow</div>
+        </div>
+      </section>
+
+      <section class="signup-card">
+        <div class="card-heading">
+          <span class="small-tag">JOIN OUR COMMUNITY</span>
+          <h2>Create Account</h2>
+          <p>Start your sustainable journey today.</p>
+        </div>
+
+        <form id="signupForm">
+          <div class="input-group">
+            <label>Full Name</label>
+            <input
+              type="text"
+              id="name"
+              placeholder="Enter your full name"
+              required
+            />
+          </div>
+
+          <div class="input-group">
+            <label>Email Address</label>
+            <input
+              type="email"
+              id="email"
+              placeholder="Enter your email"
+              required
+            />
+          </div>
+
+          <div class="input-group">
+            <label>Phone Number</label>
+            <input
+              type="tel"
+              id="phone"
+              placeholder="10-digit mobile number"
+              maxlength="10"
+              required
+            />
+          </div>
+
+          <div class="input-group">
+            <label>Account Type</label>
+            <select id="role" required>
+              <option value="">Choose your role</option>
+              <option>Buyer</option>
+              <option>Seller</option>
+              <option>NGO</option>
+              <option>Recycler</option>
+              <option>Pickup / Transport Provider</option>
+            </select>
+          </div>
+
+          <div class="input-group">
+            <label>Password</label>
+            <input
+              type="password"
+              id="password"
+              placeholder="Minimum 8 characters"
+              required
+            />
+          </div>
+
+          <div class="input-group">
+            <label>Confirm Password</label>
+            <input
+              type="password"
+              id="confirmPassword"
+              placeholder="Re-enter password"
+              required
+            />
+          </div>
+
+          <label class="terms">
+            <input type="checkbox" id="terms" />
+            <span>I agree to the Terms & Conditions</span>
+          </label>
+
+          <button type="submit" id="signupBtn">
+            Create My Account <span>→</span>
+          </button>
+
+          <p id="message"></p>
+        </form>
+
+        <div class="card-footer">
+          By joining ReFurnish, you help reduce furniture waste.
+        </div>
+      </section>
+    </main>
+
+    <script src="signup.js"></script>
+  </body>
+</html>
