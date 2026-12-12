@@ -124,9 +124,3 @@ document.getElementById("forgotPassword")
         alert("Please connect your password recovery feature.");
     });
 
-// Sign Up
-document.getElementById("signupLink")
-    .addEventListener("click", (e) => {
-        e.preventDefault();
-        alert("Please connect your registration page.");
-    });
