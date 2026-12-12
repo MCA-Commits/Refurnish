@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>ReFurnish - Details & Requests</title>
+
+    <!-- Connect CSS file -->
+    <link rel="stylesheet" href="css/details.css" />
+  </head>
+
+  <body>
+    <!-- Navigation -->
+    <nav>
+      <h2>ReFurnish</h2>
+
+      <div>
+        <a href="index.html">Home</a>
+        <a href="marketplace.html">Marketplace</a>
+        <a href="upload.html">Upload</a>
+      </div>
+    </nav>
+
+    <!-- Heading -->
+    <div class="heading">
+      <h1>Furniture Details & Requests</h1>
+      <p>Explore furniture and send your request to the owner.</p>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+      <!-- Furniture Details -->
+      <div class="details">
+        <img
+          src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=800"
+          class="furniture-img"
+          alt="Modern Wooden Sofa"
+        />
+
+        <h2>Modern Wooden Sofa</h2>
+
+        <p class="price">₹8,500</p>
+
+        <span class="status">Available</span>
+
+        <div class="info">
+          <p><b>Category:</b> Sofa</p>
+          <p><b>Condition:</b> Good</p>
+          <p><b>Material:</b> Wooden</p>
+          <p><b>Age:</b> 2 Years</p>
+          <p><b>Location:</b> Erode, Tamil Nadu</p>
+          <p><b>Option:</b> Resale / Reuse</p>
+        </div>
+
+        <h3>Description</h3>
+
+        <p class="info">
+          This modern wooden sofa is in good condition. It is comfortable,
+          durable and suitable for living rooms. Looking for someone to reuse
+          this furniture.
+        </p>
+
+        <!-- Seller Details -->
+        <div class="seller">
+          <h3>Seller Information</h3>
+          <p><b>Name:</b> Arun Kumar</p>
+          <p><b>Email:</b> arun@gmail.com</p>
+          <p><b>Location:</b> Erode</p>
+        </div>
+      </div>
+
+      <!-- Request Form -->
+      <div class="request">
+        <h2>Send Your Request</h2>
+
+        <form id="requestForm">
+          <label>Your Name</label>
+          <input type="text" id="name" placeholder="Enter your name" required />
+
+          <label>Email Address</label>
+          <input
+            type="email"
+            id="email"
+            placeholder="Enter your email"
+            required
+          />
+
+          <label>Phone Number</label>
+          <input
+            type="tel"
+            id="phone"
+            placeholder="Enter your phone number"
+            pattern="[0-9]{10}"
+            required
+          />
+
+          <label>Request Type</label>
+
+          <select id="type" required>
+            <option value="">Select Request</option>
+            <option value="Purchase">Purchase</option>
+            <option value="Donation">Donation</option>
+            <option value="Reuse">Reuse</option>
+            <option value="Recycling">Recycling</option>
+          </select>
+
+          <label>Your Message</label>
+
+          <textarea
+            id="description"
+            placeholder="Write your message..."
+            required
+          ></textarea>
+
+          <button type="submit">Submit Request</button>
+        </form>
+
+        <p id="message"></p>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+      <p>© 2026 ReFurnish | Give Furniture a Second Life</p>
+    </footer>
+
+    <!-- Connect JavaScript -->
+    <script src="js/details.js"></script>
+  </body>
+</html>
