@@ -1,0 +1,132 @@
+const loginCard = document.getElementById("loginCard");
+const password = document.getElementById("password");
+const togglePassword = document.getElementById("togglePassword");
+const loginForm = document.getElementById("loginForm");
+const errorMessage = document.getElementById("errorMessage");
+const email = document.getElementById("email");
+const remember = document.getElementById("remember");
+
+// Restore remembered email
+window.addEventListener("DOMContentLoaded", () => {
+    const savedEmail = localStorage.getItem("refurnishEmail");
+
+    if (savedEmail) {
+        email.value = savedEmail;
+        remember.checked = true;
+    }
+});
+
+// Show / Hide Password
+togglePassword.addEventListener("click", () => {
+    if (password.type === "password") {
+        password.type = "text";
+        togglePassword.textContent = "🙈";
+        togglePassword.setAttribute("aria-label", "Hide password");
+    } else {
+        password.type = "password";
+        togglePassword.textContent = "👁";
+        togglePassword.setAttribute("aria-label", "Show password");
+    }
+});
+
+// 3D Mouse Movement
+loginCard.addEventListener("mousemove", (e) => {
+    if (window.matchMedia("(pointer: coarse)").matches) return;
+
+    const rect = loginCard.getBoundingClientRect();
+
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+
+    const centerX = rect.width / 2;
+    const centerY = rect.height / 2;
+
+    const rotateY = ((x - centerX) / centerX) * 8;
+    const rotateX = ((centerY - y) / centerY) * 8;
+
+    loginCard.style.transform =
+        `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+});
+
+// Reset card position
+loginCard.addEventListener("mouseleave", () => {
+    loginCard.style.transform =
+        "rotateX(0deg) rotateY(0deg)";
+});
+
+// Glowing cursor
+const cursor = document.querySelector(".cursor-glow");
+
+document.addEventListener("mousemove", (e) => {
+    if (window.matchMedia("(pointer: coarse)").matches) return;
+
+    cursor.style.display = "block";
+    cursor.style.left = e.clientX + "px";
+    cursor.style.top = e.clientY + "px";
+
+    // Create cursor trail
+    const dot = document.createElement("div");
+
+    dot.className = "trail-dot";
+    dot.style.left = e.clientX + "px";
+    dot.style.top = e.clientY + "px";
+
+    document.body.appendChild(dot);
+
+    setTimeout(() => {
+        dot.remove();
+    }, 700);
+});
+
+document.addEventListener("mouseout", (e) => {
+    if (!e.relatedTarget) {
+        cursor.style.display = "none";
+    }
+});
+
+// Login Form Validation
+loginForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+
+    const username = email.value.trim();
+    const userPassword = password.value.trim();
+
+    errorMessage.style.color = "#c0392b";
+
+    if (username === "" || userPassword === "") {
+        errorMessage.textContent =
+            "Please enter both username and password.";
+        return;
+    }
+
+    if (userPassword.length < 6) {
+        errorMessage.textContent =
+            "Password must contain at least 6 characters.";
+        return;
+    }
+
+    // Remember email only, never store the password
+    if (remember.checked) {
+        localStorage.setItem("refurnishEmail", username);
+    } else {
+        localStorage.removeItem("refurnishEmail");
+    }
+
+    errorMessage.style.color = "#345c43";
+    errorMessage.textContent =
+        "Input validated! Connect your backend to complete login.";
+});
+
+// Forgot Password
+document.getElementById("forgotPassword")
+    .addEventListener("click", (e) => {
+        e.preventDefault();
+        alert("Please connect your password recovery feature.");
+    });
+
+// Sign Up
+document.getElementById("signupLink")
+    .addEventListener("click", (e) => {
+        e.preventDefault();
+        alert("Please connect your registration page.");
+    });

@@ -1,0 +1,115 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>REFURNISH | Login</title>
+    <link rel="stylesheet" href="login.css">
+</head>
+<body>
+
+    <!-- Animated cursor -->
+    <div class="cursor-glow"></div>
+    <div id="trail-container"></div>
+
+    <!-- Background decoration -->
+    <div class="background-circle circle-one"></div>
+    <div class="background-circle circle-two"></div>
+
+    <!-- Main Login Page -->
+    <main class="login-container">
+
+        <div class="login-card" id="loginCard">
+
+            <!-- Custom REFURNISH Logo -->
+            <div class="logo">
+                <svg viewBox="0 0 100 100" width="75" height="75"
+                     xmlns="http://www.w3.org/2000/svg">
+                    <rect x="20" y="45" width="60" height="38"
+                          rx="5" fill="#345C43"/>
+                    <path d="M27 45 L27 30 L73 30 L73 45"
+                          fill="none" stroke="#345C43"
+                          stroke-width="6" stroke-linejoin="round"/>
+                    <path d="M35 83 L35 92 M65 83 L65 92"
+                          stroke="#345C43" stroke-width="6"
+                          stroke-linecap="round"/>
+                    <path d="M50 15 C30 15 27 37 50 42
+                             C73 37 70 15 50 15Z"
+                          fill="#A5B88A"/>
+                    <path d="M50 19 L50 38"
+                          stroke="#345C43" stroke-width="2"/>
+                </svg>
+
+                <h1>REFURNISH</h1>
+                <p class="tagline">Restore. Reimagine. Reuse.</p>
+            </div>
+
+            <!-- Welcome -->
+            <div class="welcome">
+                <h2>Welcome Back!</h2>
+                <p>Login to continue your journey with REFURNISH.</p>
+            </div>
+
+            <!-- Login Form -->
+            <form id="loginForm">
+
+                <div class="input-group">
+                    <label for="email">Username / Email ID</label>
+                    <input type="text" id="email"
+                           placeholder="Enter your email or username">
+                </div>
+
+                <div class="input-group">
+                    <label for="password">Password</label>
+
+                    <div class="password-box">
+                        <input type="password" id="password"
+                               placeholder="Enter your password">
+
+                        <button type="button" id="togglePassword"
+                                class="eye-btn" aria-label="Show password">
+                            👁
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Remember and Forgot -->
+                <div class="options">
+                    <label class="remember">
+                        <input type="checkbox" id="remember">
+                        Remember Me
+                    </label>
+
+                    <a href="#" id="forgotPassword">
+                        Forgot Password?
+                    </a>
+                </div>
+
+                <!-- Error Message -->
+                <p id="errorMessage" role="alert"></p>
+
+                <!-- Login Button -->
+                <button type="submit" class="login-btn">
+                    LOGIN
+                    <span>→</span>
+                </button>
+
+            </form>
+
+            <!-- Sign Up -->
+            <div class="signup">
+                Don't have an account?
+                <a href="#" id="signupLink">Sign Up</a>
+            </div>
+
+            <div class="footer">
+                © 2026 REFURNISH. All Rights Reserved.
+            </div>
+
+        </div>
+    </main>
+
+    <script src="login.js"></script>
+</body>
+</html>
