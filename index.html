@@ -1,0 +1,362 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ReFurnish | Give Furniture a Second Life</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <a href="#" class="logo">
+            <span class="logo-icon"><i data-lucide="recycle"></i></span>
+            ReFurnish<span class="logo-dot">.</span>
+        </a>
+
+        <nav class="nav-links" id="navLinks">
+            <a href="#home">Home</a>
+            <a href="#services">Services</a>
+            <a href="#marketplace">Marketplace</a>
+            <a href="#how-it-works">How It Works</a>
+            <a href="#about">About</a>
+        </nav>
+
+        <div class="nav-actions">
+            <a href="login.html" class="login-btn">Log In</a>
+            <a href="register.html" class="primary-btn nav-register">Get Started <i data-lucide="arrow-up-right"></i></a>
+        </div>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">
+            <i data-lucide="menu"></i>
+        </button>
+    </header>
+
+    <main>
+
+        <!-- HERO SECTION -->
+        <section class="hero" id="home">
+            <div class="hero-content">
+                <div class="eyebrow">
+                    <i data-lucide="leaf"></i>
+                    A BETTER WAY TO REHOME FURNITURE
+                </div>
+
+                <h1>
+                    Don't throw it away.<br>
+                    <span>Give it a new home.</span>
+                </h1>
+
+                <p class="hero-description">
+                    Your old furniture deserves a second chance.
+                    Sell it, donate it or recycle it with ReFurnish.
+                    Make moving easier and create a greener tomorrow.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="register.html" class="primary-btn">
+                        Get Started <i data-lucide="arrow-right"></i>
+                    </a>
+                    <a href="#marketplace" class="secondary-btn">
+                        Explore Furniture
+                    </a>
+                </div>
+
+                <div class="hero-trust">
+                    <div class="trust-avatars">
+                        <span>R</span>
+                        <span>A</span>
+                        <span>M</span>
+                    </div>
+                    <div>
+                        <strong>Give furniture a second life</strong>
+                        <small>Reuse more. Waste less.</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-image">
+                <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1000" alt="Beautiful modern living room">
+
+                <div class="floating-card card-top">
+                    <span class="floating-icon"><i data-lucide="heart"></i></span>
+                    <div>
+                        <strong>Reuse & Rehome</strong>
+                        <small>Every item has value</small>
+                    </div>
+                </div>
+
+                <div class="floating-card card-bottom">
+                    <span class="floating-icon green"><i data-lucide="leaf"></i></span>
+                    <div>
+                        <strong>Choose Sustainability</strong>
+                        <small>Make a positive impact</small>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SERVICES -->
+        <section class="services section" id="services">
+            <div class="section-heading">
+                <span class="section-tag">WHAT WE OFFER</span>
+                <h2>One platform. <span>Three ways.</span></h2>
+                <p>Choose the best way to give your unwanted furniture a new purpose.</p>
+            </div>
+
+            <div class="service-grid">
+
+                <div class="service-card sell-card">
+                    <div class="service-icon"><i data-lucide="shopping-bag"></i></div>
+                    <h3>Sell Furniture</h3>
+                    <p>Turn your unwanted furniture into money by connecting with genuine second-hand buyers.</p>
+                    <a href="register.html?type=sell">Start Selling <i data-lucide="arrow-up-right"></i></a>
+                </div>
+
+                <div class="service-card donate-card">
+                    <div class="service-icon"><i data-lucide="heart-handshake"></i></div>
+                    <h3>Donate Furniture</h3>
+                    <p>Share usable furniture with NGOs and donation organisations that can give it a new home.</p>
+                    <a href="register.html?type=donate">Donate Now <i data-lucide="arrow-up-right"></i></a>
+                </div>
+
+                <div class="service-card recycle-card">
+                    <div class="service-icon"><i data-lucide="recycle"></i></div>
+                    <h3>Recycle Furniture</h3>
+                    <p>Connect with local collection partners and recyclers to recover useful materials responsibly.</p>
+                    <a href="register.html?type=recycle">Recycle Now <i data-lucide="arrow-up-right"></i></a>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- MARKETPLACE -->
+        <section class="marketplace section" id="marketplace">
+            <div class="marketplace-heading">
+                <div class="section-heading left-heading">
+                    <span class="section-tag">SECOND LIFE MARKETPLACE</span>
+                    <h2>Find something <span>beautiful.</span></h2>
+                    <p>Discover pre-loved furniture waiting for a new home.</p>
+                </div>
+
+                <a href="marketplace.html" class="text-link">
+                    View All Furniture <i data-lucide="arrow-right"></i>
+                </a>
+            </div>
+
+            <div class="search-box">
+                <i data-lucide="search"></i>
+                <input type="text" id="furnitureSearch" placeholder="Search sofa, table, chair, wardrobe...">
+                <button id="searchBtn">Search</button>
+            </div>
+
+            <div class="category-list">
+                <button class="category-btn active" data-category="all">All Items</button>
+                <button class="category-btn" data-category="sofa">Sofas</button>
+                <button class="category-btn" data-category="bed">Beds</button>
+                <button class="category-btn" data-category="table">Tables</button>
+                <button class="category-btn" data-category="chair">Chairs</button>
+            </div>
+
+            <div class="product-grid" id="productGrid">
+
+                <div class="product-card" data-category="sofa" data-name="Modern Beige Sofa">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=600" alt="Beige sofa">
+                        <span class="condition">Good Condition</span>
+                        <button class="favorite"><i data-lucide="heart"></i></button>
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">SOFA</span>
+                        <h3>Modern Beige Sofa</h3>
+                        <div class="product-bottom">
+                            <strong>₹5,000</strong>
+                            <span><i data-lucide="map-pin"></i> Erode</span>
+                        </div>
+                        <a href="details.html" class="view-product">View Details</a>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="table" data-name="Wooden Dining Table">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1617806118233-18e1de247200?w=600" alt="Wooden table">
+                        <span class="condition">Excellent</span>
+                        <button class="favorite"><i data-lucide="heart"></i></button>
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">TABLE</span>
+                        <h3>Wooden Dining Table</h3>
+                        <div class="product-bottom">
+                            <strong>₹3,500</strong>
+                            <span><i data-lucide="map-pin"></i> Coimbatore</span>
+                        </div>
+                        <a href="details.html" class="view-product">View Details</a>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="chair" data-name="Classic Wooden Chair">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1503602642458-232111445657?w=600" alt="Wooden chair">
+                        <span class="condition">Good Condition</span>
+                        <button class="favorite"><i data-lucide="heart"></i></button>
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">CHAIR</span>
+                        <h3>Classic Wooden Chair</h3>
+                        <div class="product-bottom">
+                            <strong>₹1,200</strong>
+                            <span><i data-lucide="map-pin"></i> Tiruppur</span>
+                        </div>
+                        <a href="details.html" class="view-product">View Details</a>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="bed" data-name="Minimal Wooden Bed">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=600" alt="Wooden bed">
+                        <span class="condition">Good Condition</span>
+                        <button class="favorite"><i data-lucide="heart"></i></button>
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">BED</span>
+                        <h3>Minimal Wooden Bed</h3>
+                        <div class="product-bottom">
+                            <strong>₹6,000</strong>
+                            <span><i data-lucide="map-pin"></i> Perundurai</span>
+                        </div>
+                        <a href="details.html" class="view-product">View Details</a>
+                    </div>
+                </div>
+
+            </div>
+
+            <p class="no-results" id="noResults">No furniture found. Try another search.</p>
+        </section>
+
+        <!-- HOW IT WORKS -->
+        <section class="how-section section" id="how-it-works">
+            <div class="section-heading">
+                <span class="section-tag">SIMPLE PROCESS</span>
+                <h2>How ReFurnish <span>works.</span></h2>
+                <p>Giving your furniture a second life is easier than you think.</p>
+            </div>
+
+            <div class="steps-grid">
+                <div class="step-card">
+                    <span class="step-number">01</span>
+                    <div class="step-icon"><i data-lucide="user-plus"></i></div>
+                    <h3>Create an Account</h3>
+                    <p>Register on ReFurnish and explore the available services.</p>
+                </div>
+
+                <div class="step-card">
+                    <span class="step-number">02</span>
+                    <div class="step-icon"><i data-lucide="camera"></i></div>
+                    <h3>Upload Furniture</h3>
+                    <p>Add furniture photos, condition, price and location.</p>
+                </div>
+
+                <div class="step-card">
+                    <span class="step-number">03</span>
+                    <div class="step-icon"><i data-lucide="handshake"></i></div>
+                    <h3>Connect with Partners</h3>
+                    <p>Receive responses from buyers, NGOs or collection partners.</p>
+                </div>
+
+                <div class="step-card">
+                    <span class="step-number">04</span>
+                    <div class="step-icon"><i data-lucide="truck"></i></div>
+                    <h3>Arrange Pickup</h3>
+                    <p>Coordinate collection and complete the furniture handover.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT / IMPACT -->
+        <section class="impact-section section" id="about">
+            <div class="impact-image">
+                <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=900" alt="Sustainable modern home interior">
+            </div>
+
+            <div class="impact-content">
+                <span class="section-tag">WHY REFURNISH?</span>
+                <h2>Moving homes should not mean <span>wasting resources.</span></h2>
+                <p>
+                    Every year, useful furniture is abandoned during relocation.
+                    ReFurnish makes it easier to find buyers, support donations
+                    and connect unwanted furniture with recycling partners.
+                </p>
+
+                <div class="impact-points">
+                    <div><i data-lucide="check-circle"></i> Reduce unnecessary furniture waste</div>
+                    <div><i data-lucide="check-circle"></i> Support affordable second-hand shopping</div>
+                    <div><i data-lucide="check-circle"></i> Encourage reuse and responsible recycling</div>
+                    <div><i data-lucide="check-circle"></i> Connect local communities and partners</div>
+                </div>
+
+                <a href="register.html" class="primary-btn">Join ReFurnish <i data-lucide="arrow-right"></i></a>
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <section class="cta-section">
+            <span class="section-tag">A SMALL CHANGE MAKES A DIFFERENCE</span>
+            <h2>Your old furniture.<br>A <span>brand-new beginning.</span></h2>
+            <p>Join ReFurnish and make furniture reuse easier for everyone.</p>
+            <a href="register.html" class="cta-btn">Get Started Today <i data-lucide="arrow-up-right"></i></a>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-main">
+            <div class="footer-brand">
+                <a href="#" class="logo footer-logo">
+                    <span class="logo-icon"><i data-lucide="recycle"></i></span>
+                    ReFurnish<span class="logo-dot">.</span>
+                </a>
+                <p>Give furniture a second life. Building a better future through reuse, donation and recycling.</p>
+            </div>
+
+            <div class="footer-column">
+                <h4>Explore</h4>
+                <a href="#home">Home</a>
+                <a href="#services">Services</a>
+                <a href="#marketplace">Marketplace</a>
+                <a href="#about">About Us</a>
+            </div>
+
+            <div class="footer-column">
+                <h4>Services</h4>
+                <a href="register.html?type=sell">Sell Furniture</a>
+                <a href="register.html?type=donate">Donate Furniture</a>
+                <a href="register.html?type=recycle">Recycle Furniture</a>
+            </div>
+
+            <div class="footer-column">
+                <h4>Account</h4>
+                <a href="login.html">Login</a>
+                <a href="register.html">Register</a>
+                <a href="dashboard.html">Dashboard</a>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 ReFurnish. All rights reserved.</p>
+            <p>Designed for a greener tomorrow <i data-lucide="heart"></i></p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
