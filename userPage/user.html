@@ -1,0 +1,410 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ReFurnish | User Dashboard</title>
+    <link rel="stylesheet" href="user.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+<div class="dashboard">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <span class="brand-icon"><i data-lucide="recycle"></i></span>
+            ReFurnish<span>.</span>
+        </div>
+
+        <div class="profile">
+            <div class="avatar">P</div>
+            <div>
+                 <!-- <h3>Pratheesha</h3> -->
+                <p>Furniture Owner</p>
+            </div>
+        </div>
+
+        <p class="menu-label">MAIN MENU</p>
+
+        <nav class="menu">
+            <button class="nav-link active" data-page="overview">
+                <i data-lucide="layout-dashboard"></i>
+                Dashboard
+            </button>
+
+            <button class="nav-link" data-page="furniture">
+                <i data-lucide="armchair"></i>
+                My Furniture
+            </button>
+
+            <button class="nav-link" data-page="received">
+                <i data-lucide="inbox"></i>
+                Received Requests
+                <span class="count">2</span>
+            </button>
+
+            <button class="nav-link" data-page="sent">
+                <i data-lucide="send"></i>
+                Sent Requests
+            </button>
+
+            <button class="nav-link" data-page="pickup">
+                <i data-lucide="truck"></i>
+                Pickup Schedule
+            </button>
+
+            <button class="nav-link" data-page="tracking">
+                <i data-lucide="map-pin"></i>
+                Track Status
+            </button>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <button class="nav-link" id="logoutBtn">
+                <i data-lucide="log-out"></i>
+                Logout
+            </button>
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+            <div class="top-left">
+                <button class="menu-toggle" id="menuToggle">
+                    <i data-lucide="menu"></i>
+                </button>
+                <div>
+                    <h2 id="pageTitle">Dashboard Overview</h2>
+                    <p>Welcome back! Manage your furniture easily.</p>
+                </div>
+            </div>
+
+            <div class="top-actions">
+                <button class="icon-btn" title="Notifications">
+                    <i data-lucide="bell"></i>
+                    <span class="notification-dot"></span>
+                </button>
+                <div class="top-avatar">P</div>
+            </div>
+        </header>
+
+        <!-- OVERVIEW -->
+        <section class="page active" id="overview">
+
+            <div class="welcome-banner">
+                <div>
+                    <span>YOUR FURNITURE, A NEW BEGINNING</span>
+                    <h1>Welcome back </h1>
+                    <p>Keep track of your furniture and make a difference.</p>
+                    <button class="banner-btn" onclick="showPage('furniture')">
+                        Manage Furniture <i data-lucide="arrow-right"></i>
+                    </button>
+                </div>
+                <div class="banner-icon">
+                    <i data-lucide="leaf"></i>
+                </div>
+            </div>
+
+            <!-- STAT CARDS -->
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-icon green">
+                        <i data-lucide="armchair"></i>
+                    </div>
+                    <p>My Furniture</p>
+                    <h2 id="totalFurniture">4</h2>
+                    <small>Uploaded listings</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon orange">
+                        <i data-lucide="inbox"></i>
+                    </div>
+                    <p>Received Requests</p>
+                    <h2 id="totalReceived">2</h2>
+                    <small>Requests from others</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon blue">
+                        <i data-lucide="send"></i>
+                    </div>
+                    <p>Sent Requests</p>
+                    <h2 id="totalSent">2</h2>
+                    <small>Your submitted requests</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon purple">
+                        <i data-lucide="truck"></i>
+                    </div>
+                    <p>Completed</p>
+                    <h2 id="totalCompleted">1</h2>
+                    <small>Completed transactions</small>
+                </div>
+
+            </div>
+
+            <div class="content-card">
+                <div class="card-heading">
+                    <div>
+                        <h3>Recent Furniture</h3>
+                        <p>Your latest uploaded furniture</p>
+                    </div>
+                    <button class="outline-btn" onclick="showPage('furniture')">
+                        View All
+                    </button>
+                </div>
+                <div id="recentFurniture" class="recent-list"></div>
+            </div>
+
+        </section>
+
+        <!-- MY FURNITURE -->
+        <section class="page" id="furniture">
+
+            <div class="section-heading">
+                <div>
+                    <h2>My Furniture</h2>
+                    <p>Manage your uploaded furniture listings.</p>
+                </div>
+                <button class="main-btn" onclick="openAddModal()">
+                    <i data-lucide="plus"></i> Add Furniture
+                </button>
+            </div>
+
+            <div class="furniture-grid" id="furnitureGrid"></div>
+
+        </section>
+
+        <!-- RECEIVED REQUESTS -->
+        <section class="page" id="received">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Received Requests</h2>
+                    <p>Manage requests from buyers and partners.</p>
+                </div>
+            </div>
+
+            <div class="content-card">
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Requester</th>
+                                <th>Furniture</th>
+                                <th>Request Type</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="receivedTable"></tbody>
+                    </table>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- SENT REQUESTS -->
+        <section class="page" id="sent">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Sent Requests</h2>
+                    <p>Track requests you have sent to others.</p>
+                </div>
+            </div>
+
+            <div class="content-card">
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Furniture</th>
+                                <th>Owner</th>
+                                <th>Request Type</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="sentTable"></tbody>
+                    </table>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- PICKUP SCHEDULE -->
+        <section class="page" id="pickup">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Pickup Schedule</h2>
+                    <p>Arrange collection for accepted requests.</p>
+                </div>
+            </div>
+
+            <div class="content-card">
+                <div class="card-heading">
+                    <div>
+                        <h3>Schedule a Pickup</h3>
+                        <p>Choose a furniture item and collection date.</p>
+                    </div>
+                    <i data-lucide="calendar-days" class="heading-icon"></i>
+                </div>
+
+                <form id="pickupForm" class="pickup-form">
+
+                    <div class="form-group">
+                        <label>Furniture Item</label>
+                        <select id="pickupFurniture" required>
+                            <option value="">Select furniture</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Pickup Date</label>
+                        <input type="date" id="pickupDate" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Pickup Address</label>
+                        <textarea id="pickupAddress" placeholder="Enter your complete address" required></textarea>
+                    </div>
+
+                    <button class="main-btn" type="submit">
+                        <i data-lucide="calendar-check"></i>
+                        Confirm Pickup
+                    </button>
+
+                </form>
+            </div>
+
+            <div class="content-card">
+                <h3>Scheduled Pickups</h3>
+                <div id="pickupList" class="recent-list"></div>
+            </div>
+
+        </section>
+
+        <!-- TRACK STATUS -->
+        <section class="page" id="tracking">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Track Request Status</h2>
+                    <p>Monitor the progress of your furniture requests.</p>
+                </div>
+            </div>
+
+            <div class="content-card">
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Request ID</th>
+                                <th>Furniture</th>
+                                <th>Request Type</th>
+                                <th>Current Status</th>
+                                <th>Progress</th>
+                            </tr>
+                        </thead>
+                        <tbody id="trackingTable"></tbody>
+                    </table>
+                </div>
+            </div>
+
+        </section>
+
+        <footer class="footer">
+            © 2026 ReFurnish. Give furniture a second life. 🌱
+        </footer>
+
+    </main>
+
+</div>
+
+<!-- ADD / EDIT FURNITURE MODAL -->
+<div class="modal" id="furnitureModal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2 id="modalTitle">Add Furniture</h2>
+            <button class="close-btn" onclick="closeModal()">✕</button>
+        </div>
+
+        <form id="furnitureForm">
+
+            <input type="hidden" id="editId">
+
+            <div class="form-group">
+                <label>Furniture Name</label>
+                <input type="text" id="furnitureName" placeholder="Enter furniture name" required>
+            </div>
+
+            <div class="form-group">
+                <label>Category</label>
+                <select id="furnitureCategory" required>
+                    <option value="">Select Category</option>
+                    <option>Sofa</option>
+                    <option>Bed</option>
+                    <option>Table</option>
+                    <option>Chair</option>
+                    <option>Wardrobe</option>
+                    <option>Appliance</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Listing Type</label>
+                <select id="furnitureType" required>
+                    <option value="Sell">Sell</option>
+                    <option value="Donate">Donate</option>
+                    <option value="Recycle">Recycle</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Price (₹)</label>
+                <input type="number" id="furniturePrice" min="0" value="0">
+            </div>
+
+            <div class="form-group">
+                <label>Condition</label>
+                <select id="furnitureCondition">
+                    <option>Excellent</option>
+                    <option>Good</option>
+                    <option>Needs Repair</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Image URL</label>
+                <input type="url" id="furnitureImage" placeholder="Paste image URL">
+            </div>
+
+            <button type="submit" class="main-btn full-btn">Save Furniture</button>
+
+        </form>
+    </div>
+</div>
+
+<script src="user.js"></script>
+<script>
+    lucide.createIcons();
+</script>
+
+</body>
+</html>
