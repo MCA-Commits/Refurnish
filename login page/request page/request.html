@@ -75,27 +75,36 @@
         <h2>Send Your Request</h2>
 
         <form id="requestForm">
-          <label>Your Name</label>
-          <input type="text" id="name" placeholder="Enter your name" required />
+          <label for="name">Your Name</label>
+          <input
+            type="text"
+            id="name"
+            autocomplete="name"
+            placeholder="Enter your name"
+            required
+          />
 
-          <label>Email Address</label>
+          <label for="email">Email Address</label>
           <input
             type="email"
             id="email"
+            autocomplete="email"
             placeholder="Enter your email"
             required
           />
 
-          <label>Phone Number</label>
+          <label for="phone">Phone Number</label>
           <input
             type="tel"
             id="phone"
+            autocomplete="tel"
+            inputmode="numeric"
             placeholder="Enter your phone number"
             pattern="[0-9]{10}"
             required
           />
 
-          <label>Request Type</label>
+          <label for="type">Request Type</label>
 
           <select id="type" required>
             <option value="">Select Request</option>
@@ -105,7 +114,7 @@
             <option value="Recycling">Recycling</option>
           </select>
 
-          <label>Your Message</label>
+          <label for="description">Your Message</label>
 
           <textarea
             id="description"
@@ -116,7 +125,7 @@
           <button type="submit">Submit Request</button>
         </form>
 
-        <p id="message"></p>
+        <p id="message" role="status" aria-live="polite"></p>
       </div>
     </div>
 
