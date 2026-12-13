@@ -1,5 +1,9 @@
 
 // Navigation between sections
+const adminListings = document.getElementById("adminListings");
+const adminListingCount = document.getElementById("adminListingCount");
+const adminStorageMessage = document.getElementById("adminStorageMessage");
+
 function showSection(sectionId, element) {
 
     const sections = document.querySelectorAll(".section");
@@ -22,6 +26,88 @@ function showSection(sectionId, element) {
         element.innerText.trim();
 }
 
+function renderAdminListings() {
+    try {
+        const products = [
+            ...window.RefurnishFeaturedProducts.map((product) => ({
+                ...product,
+                isFeatured: true,
+            })),
+            ...window.RefurnishProducts.getAll(),
+        ];
+        adminListingCount.textContent = products.length;
+        adminStorageMessage.hidden = true;
+        adminListings.replaceChildren();
+
+        if (products.length === 0) {
+            const row = document.createElement("tr");
+            const cell = document.createElement("td");
+            cell.colSpan = 6;
+            cell.textContent = "No products added yet. Use Add Product to create a listing.";
+            row.append(cell);
+            adminListings.append(row);
+            return;
+        }
+
+        products.forEach((product) => {
+            const row = document.createElement("tr");
+            const values = [
+                product.id || "Featured",
+                product.name,
+                new Intl.NumberFormat("en-IN", {
+                    style: "currency",
+                    currency: "INR",
+                    maximumFractionDigits: 0,
+                }).format(product.price),
+                product.category,
+                product.createdAt
+                    ? new Date(product.createdAt).toLocaleDateString()
+                    : "—",
+            ];
+
+            values.forEach((value) => {
+                const cell = document.createElement("td");
+                cell.textContent = String(value);
+                row.append(cell);
+            });
+
+            const actionCell = document.createElement("td");
+            if (product.isFeatured) {
+                actionCell.textContent = "Built-in";
+            } else {
+                const deleteButton = document.createElement("button");
+                deleteButton.type = "button";
+                deleteButton.className = "danger";
+                deleteButton.textContent = "Delete";
+                deleteButton.addEventListener("click", () => {
+                    if (!confirm(`Delete "${product.name}" from the marketplace?`)) {
+                        return;
+                    }
+
+                    try {
+                        window.RefurnishProducts.remove(product.id);
+                        renderAdminListings();
+                    } catch (error) {
+                        console.error("Could not delete the furniture listing.", error);
+                        adminStorageMessage.textContent =
+                            "The product could not be deleted from this browser. Check available storage and try again.";
+                        adminStorageMessage.hidden = false;
+                    }
+                });
+                actionCell.append(deleteButton);
+            }
+            row.append(actionCell);
+            adminListings.append(row);
+        });
+    } catch (error) {
+        console.error("Could not load admin furniture listings.", error);
+        adminListingCount.textContent = "—";
+        adminListings.replaceChildren();
+        adminStorageMessage.textContent =
+            "Saved listings could not be loaded from this browser. Check the browser's storage settings and reload.";
+        adminStorageMessage.hidden = false;
+    }
+}
 
 // Approve, Reject and Update Status
 function updateStatus(button, status) {
@@ -69,7 +155,9 @@ function logout() {
     );
 
     if (confirmLogout) {
-        window.location.href = "login.html";
+        window.location.href = "../login.html";
     }
 }
+
+renderAdminListings();
 

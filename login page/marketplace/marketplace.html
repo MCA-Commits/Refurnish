@@ -9,9 +9,9 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="marketplace.css">
-    <!-- <a href="request.html">Request Page</a> -->
-     <link href="http://127.0.0.1:5501/login%20page/request%20page/request.html">
     <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="../../featured-products.js" defer></script>
+    <script src="../../products.js" defer></script>
     <script src="marketplace.js" defer></script>
 </head>
 <body>
@@ -23,8 +23,10 @@
         <nav class="main-nav" aria-label="Main navigation">
             <a href="../../index.html">Home</a>
             <a href="#listings" aria-current="page">Marketplace</a>
+            <a href="../../userPage/user.html">User dashboard</a>
+            <a href="../adminDashboard/admin.html">Admin dashboard</a>
         </nav>
-        <a class="sell-link" href="../../index.html#services">Give furniture a new home <i data-lucide="arrow-up-right"></i></a>
+        <a class="sell-link" href="../upload page/upload.html">List your furniture <i data-lucide="arrow-up-right"></i></a>
     </header>
 
     <main>
@@ -75,6 +77,9 @@
             </div>
 
             <div class="product-grid" id="productGrid"></div>
+            <p class="storage-error" id="storageError" role="alert" hidden>
+                Saved listings could not be loaded from this browser. Check the browser's storage settings and reload.
+            </p>
             <div class="empty-state" id="emptyState" hidden>
                 <i data-lucide="search-x" aria-hidden="true"></i>
                 <h3>No furniture found</h3>

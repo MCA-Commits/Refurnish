@@ -105,6 +105,22 @@ loginForm.addEventListener("submit", (e) => {
         return;
     }
 
+    let currentUser;
+    try {
+        currentUser = window.RefurnishUserSession.signIn(username);
+    } catch (error) {
+        console.error("Could not load the saved user profile.", error);
+        errorMessage.textContent =
+            "Your saved profile could not be loaded. Check browser storage and try again.";
+        return;
+    }
+
+    if (!currentUser) {
+        errorMessage.textContent =
+            "No registered profile was found. Please create an account first.";
+        return;
+    }
+
     // Remember email only, never store the password
     if (remember.checked) {
         localStorage.setItem("refurnishEmail", username);
@@ -114,7 +130,11 @@ loginForm.addEventListener("submit", (e) => {
 
     errorMessage.style.color = "#345c43";
     errorMessage.textContent =
-        "Input validated! Connect your backend to complete login.";
+        `Welcome back, ${currentUser.name}! Returning to the home page...`;
+
+    window.setTimeout(() => {
+        window.location.href = "../index.html";
+    }, 1000);
 });
 
 // Forgot Password

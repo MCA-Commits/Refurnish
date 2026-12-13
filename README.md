@@ -78,14 +78,22 @@ workflow are not specified yet.
 - Reduce the effort and uncertainty involved in arranging furniture pickup.
 - Encourage reuse and better end-of-life outcomes for household items.
 
-## Project status
+## Current implementation
 
-This README describes the ReFurnish project proposal. The implementation
-technology, completed features, and deployment details have not been documented
-in this repository yet.
+The project is a set of static HTML, CSS, and JavaScript pages. The home page,
+marketplace, product listing form, and admin dashboard are linked together.
+Products created from the listing form are shown in the marketplace and the
+admin furniture list. The admin dashboard's **Add Product** button opens the
+same listing form. The admin furniture list also includes the eight featured
+marketplace products.
 
-## Technology and setup
+Product listings are stored in the browser's `localStorage` under the
+`refurnishProducts` key. This keeps them after a reload in the same browser
+profile, but does not publish or synchronize them across devices or users. A
+shared online marketplace requires a backend and database.
 
-The technology stack and development commands have not been provided. Add the
-framework, prerequisites, installation steps, and run or test commands here
-when they are confirmed.
+## Run locally
+
+Run `node server.js` from the project root, or use the VS Code task **Run
+ReFurnish**, then open `http://127.0.0.1:8765`. Serving the project from one
+origin lets all pages access the same browser storage.

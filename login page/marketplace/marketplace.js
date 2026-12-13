@@ -1,77 +1,4 @@
-const furniture = [
-  {
-    name: "Modern Beige Sofa",
-    category: "sofa",
-    price: 5000,
-    location: "Erode",
-    condition: "Good condition",
-    image: "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=700",
-    alt: "Beige upholstered sofa in a bright living room",
-  },
-  {
-    name: "Wooden Dining Table",
-    category: "table",
-    price: 3500,
-    location: "Coimbatore",
-    condition: "Excellent",
-    image: "https://images.unsplash.com/photo-1617806118233-18e1de247200?w=700",
-    alt: "Wooden dining table",
-  },
-  {
-    name: "Classic Wooden Chair",
-    category: "chair",
-    price: 1200,
-    location: "Tiruppur",
-    condition: "Good condition",
-    image: "https://images.unsplash.com/photo-1503602642458-232111445657?w=700",
-    alt: "Wooden chair",
-  },
-  {
-    name: "Minimal Wooden Bed",
-    category: "bed",
-    price: 7200,
-    location: "Salem",
-    condition: "Good condition",
-    image: "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=700",
-    alt: "Minimal wooden bed in a bedroom",
-  },
-  {
-    name: "Compact Reading Chair",
-    category: "chair",
-    price: 1800,
-    location: "Erode",
-    condition: "Very good",
-    image: "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=700",
-    alt: "Comfortable accent chair",
-  },
-  {
-    name: "Two-Seater Living Room Sofa",
-    category: "sofa",
-    price: 6400,
-    location: "Coimbatore",
-    condition: "Very good",
-    image: "https://images.unsplash.com/photo-1493663284031-b7e3aefcae8e?w=700",
-    alt: "Sofa in a warm living room",
-  },
-  {
-    name: "Round Coffee Table",
-    category: "table",
-    price: 2200,
-    location: "Tiruppur",
-    condition: "Good condition",
-    image: "https://images.unsplash.com/photo-1533090481720-856c6e3c1fdc?w=700",
-    alt: "Round wooden coffee table",
-  },
-  {
-    name: "Oak Platform Bed",
-    category: "bed",
-    price: 8900,
-    location: "Salem",
-    condition: "Excellent",
-    image: "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=700",
-    alt: "Oak platform bed",
-  },
-];
+const featuredFurniture = window.RefurnishFeaturedProducts;
 
 const searchForm = document.getElementById("searchForm");
 const searchInput = document.getElementById("searchInput");
@@ -79,11 +6,16 @@ const sortSelect = document.getElementById("sortSelect");
 const productGrid = document.getElementById("productGrid");
 const listingCount = document.getElementById("listingCount");
 const emptyState = document.getElementById("emptyState");
+const storageError = document.getElementById("storageError");
 const categoryButtons = document.querySelectorAll(".category-btn");
 let selectedCategory = "all";
 
 function getVisibleFurniture() {
   const query = searchInput.value.trim().toLocaleLowerCase();
+  const furniture = [
+    ...featuredFurniture,
+    ...window.RefurnishProducts.getAll(),
+  ];
   const matchingFurniture = furniture.filter((item) => {
     const matchesCategory =
       selectedCategory === "all" || item.category === selectedCategory;
@@ -105,13 +37,41 @@ function getVisibleFurniture() {
 function createProductCard(item) {
   const card = document.createElement("article");
   card.className = "product-card";
+  card.tabIndex = 0;
+  card.setAttribute("role", "link");
+  card.setAttribute("aria-label", `View details for ${item.name}`);
+
+  const requestUrl = new URL("../request page/request.html", window.location.href);
+  if (item.id !== undefined && item.id !== null) {
+    requestUrl.searchParams.set("id", String(item.id));
+  } else {
+    ["name", "category", "price", "location", "condition", "image"].forEach(
+      (key) => requestUrl.searchParams.set(key, String(item[key])),
+    );
+  }
+
+  const openRequestPage = () => {
+    window.location.href = requestUrl.href;
+  };
+
+  card.addEventListener("click", (event) => {
+    if (!event.target.closest("button")) {
+      openRequestPage();
+    }
+  });
+  card.addEventListener("keydown", (event) => {
+    if (event.target === card && (event.key === "Enter" || event.key === " ")) {
+      event.preventDefault();
+      openRequestPage();
+    }
+  });
 
   const imageContainer = document.createElement("div");
   imageContainer.className = "product-image";
 
   const image = document.createElement("img");
   image.src = item.image;
-  image.alt = item.alt;
+  image.alt = item.alt || item.name;
   image.loading = "lazy";
 
   const condition = document.createElement("span");
@@ -160,17 +120,26 @@ function createProductCard(item) {
 }
 
 function renderFurniture() {
-  const visibleFurniture = getVisibleFurniture();
-  productGrid.replaceChildren(
-    ...visibleFurniture.map((item) => createProductCard(item)),
-  );
-  listingCount.textContent = `${visibleFurniture.length} ${
-    visibleFurniture.length === 1 ? "item" : "items"
-  }`;
-  emptyState.hidden = visibleFurniture.length !== 0;
+  try {
+    const visibleFurniture = getVisibleFurniture();
+    productGrid.replaceChildren(
+      ...visibleFurniture.map((item) => createProductCard(item)),
+    );
+    listingCount.textContent = `${visibleFurniture.length} ${
+      visibleFurniture.length === 1 ? "item" : "items"
+    }`;
+    emptyState.hidden = visibleFurniture.length !== 0;
+    storageError.hidden = true;
 
-  if (window.lucide) {
-    window.lucide.createIcons();
+    if (window.lucide) {
+      window.lucide.createIcons();
+    }
+  } catch (error) {
+    console.error("Could not load saved furniture listings.", error);
+    productGrid.replaceChildren();
+    listingCount.textContent = "";
+    emptyState.hidden = true;
+    storageError.hidden = false;
   }
 }
 

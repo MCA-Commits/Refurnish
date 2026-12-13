@@ -131,6 +131,10 @@ button {
     transition: .25s;
 }
 
+a.nav-link {
+    text-decoration: none;
+}
+
 .nav-link svg {
     width: 18px;
 }

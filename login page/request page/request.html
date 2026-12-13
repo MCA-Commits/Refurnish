@@ -16,9 +16,9 @@
       <h2>ReFurnish</h2>
 
       <div>
-        <a href="index.html">Home</a>
-        <a href="marketplace.html">Marketplace</a>
-        <a href="upload.html">Upload</a>
+        <a href="../../index.html">Home</a>
+        <a href="../marketplace/marketplace.html">Marketplace</a>
+        <a href="../upload page/upload.html">List furniture</a>
       </div>
     </nav>
 
@@ -33,41 +33,31 @@
       <!-- Furniture Details -->
       <div class="details">
         <img
+          id="furnitureImage"
           src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=800"
           class="furniture-img"
           alt="Modern Wooden Sofa"
         />
 
-        <h2>Modern Wooden Sofa</h2>
+        <h2 id="furnitureName">Furniture item</h2>
 
-        <p class="price">₹8,500</p>
+        <p class="price" id="furniturePrice"></p>
 
         <span class="status">Available</span>
 
         <div class="info">
-          <p><b>Category:</b> Sofa</p>
-          <p><b>Condition:</b> Good</p>
-          <p><b>Material:</b> Wooden</p>
-          <p><b>Age:</b> 2 Years</p>
-          <p><b>Location:</b> Erode, Tamil Nadu</p>
-          <p><b>Option:</b> Resale / Reuse</p>
+          <p><b>Category:</b> <span id="furnitureCategory"></span></p>
+          <p><b>Condition:</b> <span id="furnitureCondition"></span></p>
+          <p><b>Location:</b> <span id="furnitureLocation"></span></p>
+          <p><b>Option:</b> <span id="furnitureOption">Resale / Reuse</span></p>
         </div>
 
         <h3>Description</h3>
 
-        <p class="info">
-          This modern wooden sofa is in good condition. It is comfortable,
-          durable and suitable for living rooms. Looking for someone to reuse
-          this furniture.
-        </p>
+        <p class="info" id="furnitureDescription"></p>
 
         <!-- Seller Details -->
-        <div class="seller">
-          <h3>Seller Information</h3>
-          <p><b>Name:</b> Arun Kumar</p>
-          <p><b>Email:</b> arun@gmail.com</p>
-          <p><b>Location:</b> Erode</p>
-        </div>
+        <div class="seller" id="sellerInfo" hidden></div>
       </div>
 
       <!-- Request Form -->
@@ -126,6 +116,8 @@
     </footer>
 
     <!-- Connect JavaScript -->
+    <script src="../../products.js"></script>
+    <script src="../../user-session.js"></script>
     <script src="request.js"></script>
   </body>
 </html>

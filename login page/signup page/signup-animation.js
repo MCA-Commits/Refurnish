@@ -39,13 +39,19 @@ form.addEventListener("submit", function (event) {
     return;
   }
 
-  message.style.color = "#36734b";
-  message.textContent = "✓ Form validated successfully!";
+  try {
+    window.RefurnishUserSession.register({ name, email, phone, role });
+  } catch (error) {
+    console.error("Could not save this user profile.", error);
+    message.textContent =
+      "Registration could not be saved in this browser. Check available storage and try again.";
+    return;
+  }
 
-  console.log({
-    name,
-    email,
-    phone,
-    role,
-  });
+  message.style.color = "#36734b";
+  message.textContent = "✓ Registration successful! Taking you to the home page...";
+
+  window.setTimeout(() => {
+    window.location.href = "../../index.html";
+  }, 1000);
 });
