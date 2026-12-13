@@ -1,0 +1,292 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ReFurnish - Admin Dashboard</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <h2>♻ ReFurnish</h2>
+
+        <nav>
+            <a href="#" class="active" onclick="showSection('dashboard', this)">Dashboard</a>
+            <a href="#" onclick="showSection('users', this)">User Management</a>
+            <a href="#" onclick="showSection('furniture', this)">Furniture Management</a>
+            <a href="#" onclick="showSection('donations', this)">Donation Management</a>
+            <a href="#" onclick="showSection('recycling', this)">Recycling Management</a>
+            <a href="#" onclick="showSection('pickup', this)">Pickup Requests</a>
+            <a href="#" onclick="showSection('partners', this)">Partner Management</a>
+            <a href="#" onclick="showSection('reports', this)">Reports & Analytics</a>
+            <a href="#" onclick="logout()">Logout</a>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <header>
+            <h1 id="pageTitle">Admin Dashboard</h1>
+            <p>Welcome, Administrator!</p>
+        </header>
+
+        <!-- Dashboard -->
+        <section id="dashboard" class="section active">
+            <h2>Dashboard Overview</h2>
+
+            <div class="dashboard-cards">
+                <div class="card">
+                    <h3>Total Users</h3>
+                    <p>125</p>
+                </div>
+                <div class="card">
+                    <h3>Furniture Listings</h3>
+                    <p>48</p>
+                </div>
+                <div class="card">
+                    <h3>Donation Requests</h3>
+                    <p>20</p>
+                </div>
+                <div class="card">
+                    <h3>Pickup Requests</h3>
+                    <p>15</p>
+                </div>
+            </div>
+
+            <h2>Recent Activities</h2>
+            <div class="activity">
+                <p>✔ New user registered</p>
+                <p>✔ New furniture listing submitted</p>
+                <p>✔ Donation request received</p>
+                <p>✔ New pickup request created</p>
+            </div>
+        </section>
+
+        <!-- User Management -->
+        <section id="users" class="section">
+            <h2>User Management</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Role</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>101</td>
+                        <td>Arun</td>
+                        <td>arun@gmail.com</td>
+                        <td>Buyer</td>
+                        <td>Active</td>
+                        <td><button class="danger" onclick="toggleUser(this)">Block</button></td>
+                    </tr>
+                    <tr>
+                        <td>102</td>
+                        <td>Priya</td>
+                        <td>priya@gmail.com</td>
+                        <td>Owner</td>
+                        <td>Active</td>
+                        <td><button class="danger" onclick="toggleUser(this)">Block</button></td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Furniture Management -->
+        <section id="furniture" class="section">
+            <h2>Furniture Management</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Furniture</th>
+                        <th>Owner</th>
+                        <th>Category</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>F101</td>
+                        <td>Wooden Table</td>
+                        <td>Arun</td>
+                        <td>Table</td>
+                        <td class="status">Pending</td>
+                        <td>
+                            <button class="success" onclick="updateStatus(this,'Approved')">Approve</button>
+                            <button class="danger" onclick="updateStatus(this,'Rejected')">Reject</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>F102</td>
+                        <td>Sofa</td>
+                        <td>Priya</td>
+                        <td>Sofa</td>
+                        <td class="status">Pending</td>
+                        <td>
+                            <button class="success" onclick="updateStatus(this,'Approved')">Approve</button>
+                            <button class="danger" onclick="updateStatus(this,'Rejected')">Reject</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Donations -->
+        <section id="donations" class="section">
+            <h2>Donation Management</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Furniture</th>
+                        <th>NGO</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>D101</td>
+                        <td>Chair</td>
+                        <td>Helping Hands</td>
+                        <td class="status">Pending</td>
+                        <td>
+                            <button class="success" onclick="updateStatus(this,'Accepted')">Accept</button>
+                            <button class="danger" onclick="updateStatus(this,'Rejected')">Reject</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Recycling -->
+        <section id="recycling" class="section">
+            <h2>Recycling Management</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Item</th>
+                        <th>Company</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>R101</td>
+                        <td>Broken Cupboard</td>
+                        <td>Green Recyclers</td>
+                        <td class="status">Pending</td>
+                        <td>
+                            <button class="success" onclick="updateStatus(this,'Processed')">Process</button>
+                            <button class="danger" onclick="updateStatus(this,'Rejected')">Reject</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Pickup Requests -->
+        <section id="pickup" class="section">
+            <h2>Pickup Request Management</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Furniture</th>
+                        <th>Location</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>P101</td>
+                        <td>Sofa</td>
+                        <td>Chennai</td>
+                        <td class="status">Pending</td>
+                        <td>
+                            <button class="success" onclick="updateStatus(this,'Scheduled')">Schedule</button>
+                            <button class="danger" onclick="updateStatus(this,'Cancelled')">Cancel</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Partners -->
+        <section id="partners" class="section">
+            <h2>Partner Management</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Partner Name</th>
+                        <th>Type</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>PT101</td>
+                        <td>Helping Hands</td>
+                        <td>NGO</td>
+                        <td class="status">Pending</td>
+                        <td>
+                            <button class="success" onclick="updateStatus(this,'Verified')">Verify</button>
+                            <button class="danger" onclick="updateStatus(this,'Rejected')">Reject</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Reports -->
+        <section id="reports" class="section">
+            <h2>Reports & Analytics</h2>
+
+            <div class="dashboard-cards">
+                <div class="card">
+                    <h3>Items Reused</h3>
+                    <p>35</p>
+                </div>
+                <div class="card">
+                    <h3>Items Donated</h3>
+                    <p>20</p>
+                </div>
+                <div class="card">
+                    <h3>Items Recycled</h3>
+                    <p>12</p>
+                </div>
+                <div class="card">
+                    <h3>Completed Pickups</h3>
+                    <p>10</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="admin.js"></script>
+</body>
+</html>
+
