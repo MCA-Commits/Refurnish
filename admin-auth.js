@@ -1,6 +1,6 @@
 (function (global) {
   const adminEmail = "admin@gmail.com";
-  const adminPassword = "Demo2026";
+  const adminPassword = "Demo";
   const sessionKey = "refurnishAdminAuthenticated";
 
   function signIn(email, password) {
