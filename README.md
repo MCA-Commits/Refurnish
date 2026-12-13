@@ -92,6 +92,12 @@ Product listings are stored in the browser's `localStorage` under the
 profile, but does not publish or synchronize them across devices or users. A
 shared online marketplace requires a backend and database.
 
+The login page includes a separate **Admin Login** button. Demo credentials are
+defined in `admin-auth.js` (`admin@refurnish.local` /
+`DemoOnly-Admin-2026`). Admin access is stored for the current browser tab. This
+client-side check is for demonstration only; production authentication must be
+implemented on a server.
+
 ## Run locally
 
 Run `node server.js` from the project root, or use the VS Code task **Run

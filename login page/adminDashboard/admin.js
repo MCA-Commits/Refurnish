@@ -3,6 +3,22 @@
 const adminListings = document.getElementById("adminListings");
 const adminListingCount = document.getElementById("adminListingCount");
 const adminStorageMessage = document.getElementById("adminStorageMessage");
+const adminSidebar = document.getElementById("adminSidebar");
+const adminMain = document.getElementById("adminMain");
+
+let adminAuthenticated = false;
+try {
+    adminAuthenticated = window.RefurnishAdminAuth.isAuthenticated();
+} catch (error) {
+    console.error("Could not check the admin sign-in session.", error);
+}
+
+if (adminAuthenticated) {
+    adminSidebar.hidden = false;
+    adminMain.hidden = false;
+} else {
+    window.location.replace("../login.html");
+}
 
 function showSection(sectionId, element) {
 
@@ -155,9 +171,12 @@ function logout() {
     );
 
     if (confirmLogout) {
+        window.RefurnishAdminAuth.signOut();
         window.location.href = "../login.html";
     }
 }
 
-renderAdminListings();
+if (adminAuthenticated) {
+    renderAdminListings();
+}
 
