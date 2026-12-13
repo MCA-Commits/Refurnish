@@ -29,7 +29,7 @@
             <a href="#about">About</a>
         </nav>
 
-        <div class="nav-actions">
+        <div class="nav-actions" id="authActions">
             <a href="login page/login.html" class="login-btn">Log In</a>
             <a href="login page/marketplace/marketplace.html" class="primary-btn nav-register">Get Started <i data-lucide="arrow-up-right"></i></a>
         </div>
@@ -117,21 +117,21 @@
                     <div class="service-icon"><i data-lucide="shopping-bag"></i></div>
                     <h3>Sell Furniture</h3>
                     <p>Turn your unwanted furniture into money by connecting with genuine second-hand buyers.</p>
-                    <a href="register.html?type=sell">Start Selling <i data-lucide="arrow-up-right"></i></a>
+                    <a href="login page/upload page/upload.html">Start Selling <i data-lucide="arrow-up-right"></i></a>
                 </div>
 
                 <div class="service-card donate-card">
                     <div class="service-icon"><i data-lucide="heart-handshake"></i></div>
                     <h3>Donate Furniture</h3>
                     <p>Share usable furniture with NGOs and donation organisations that can give it a new home.</p>
-                    <a href="register.html?type=donate">Donate Now <i data-lucide="arrow-up-right"></i></a>
+                    <a href="login page/signup page/signup.html?type=donate">Donate Now <i data-lucide="arrow-up-right"></i></a>
                 </div>
 
                 <div class="service-card recycle-card">
                     <div class="service-icon"><i data-lucide="recycle"></i></div>
                     <h3>Recycle Furniture</h3>
                     <p>Connect with local collection partners and recyclers to recover useful materials responsibly.</p>
-                    <a href="register.html?type=recycle">Recycle Now <i data-lucide="arrow-up-right"></i></a>
+                    <a href="login page/signup page/signup.html?type=recycle">Recycle Now <i data-lucide="arrow-up-right"></i></a>
                 </div>
 
             </div>
@@ -237,6 +237,9 @@
 
             </div>
 
+            <p id="productStorageError" class="storage-error" role="alert" hidden>
+                Saved listings could not be loaded from this browser. Check the browser's storage settings and reload.
+            </p>
             <p class="no-results" id="noResults">No furniture found. Try another search.</p>
         </section>
 
@@ -301,7 +304,7 @@
                     <div><i data-lucide="check-circle"></i> Connect local communities and partners</div>
                 </div>
 
-                <a href="register.html" class="primary-btn">Join ReFurnish <i data-lucide="arrow-right"></i></a>
+                <a href="login page/signup page/signup.html" class="primary-btn">Join ReFurnish <i data-lucide="arrow-right"></i></a>
             </div>
         </section>
 
@@ -336,16 +339,17 @@
 
             <div class="footer-column">
                 <h4>Services</h4>
-                <a href="register.html?type=sell">Sell Furniture</a>
-                <a href="register.html?type=donate">Donate Furniture</a>
-                <a href="register.html?type=recycle">Recycle Furniture</a>
+                <a href="login page/upload page/upload.html">Sell Furniture</a>
+                <a href="login page/signup page/signup.html?type=donate">Donate Furniture</a>
+                <a href="login page/signup page/signup.html?type=recycle">Recycle Furniture</a>
             </div>
 
             <div class="footer-column">
                 <h4>Account</h4>
                 <a href="login page/login.html">Login</a>
-                <a href="register.html">Register</a>
-                <a href="dashboard.html">Dashboard</a>
+                <a href="login page/signup page/signup.html">Register</a>
+                <a href="userPage/user.html">User Dashboard</a>
+                <a href="login page/adminDashboard/admin.html">Admin Dashboard</a>
             </div>
         </div>
 
@@ -355,6 +359,8 @@
         </div>
     </footer>
 
+    <script src="products.js"></script>
+    <script src="user-session.js"></script>
     <script src="script.js"></script>
     <script>
         lucide.createIcons();

@@ -421,6 +421,17 @@ select {
     color: #a53e3e;
 }
 
+.marketplace-link {
+    display: inline-block;
+    margin-top: 14px;
+    color: var(--green);
+    font-weight: 700;
+}
+
+.marketplace-link:hover {
+    text-decoration: underline;
+}
+
 .site-footer {
     display: flex;
     align-items: center;

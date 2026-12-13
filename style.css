@@ -107,6 +107,20 @@ img {
     font-weight: 700;
 }
 
+.logout-btn {
+    padding: 0;
+    color: inherit;
+    background: none;
+    border: 0;
+    cursor: pointer;
+}
+
+.user-greeting {
+    color: var(--primary-dark);
+    font-size: 14px;
+    font-weight: 700;
+}
+
 .primary-btn {
     display: inline-flex;
     align-items: center;
@@ -499,7 +513,13 @@ img {
     background: white;
     border-radius: 10px;
     overflow: hidden;
+    cursor: pointer;
     transition: 0.3s;
+}
+
+.product-card:focus-visible {
+    outline: 3px solid rgba(40, 89, 67, 0.35);
+    outline-offset: 3px;
 }
 
 .product-card:hover {
@@ -865,6 +885,11 @@ img {
 
     .nav-actions {
         display: none;
+    }
+
+    .storage-error {
+        margin: 18px 0;
+        color: #8a1f2d;
     }
 
     .menu-toggle {

@@ -4,6 +4,7 @@ const uploadZone = document.getElementById("uploadZone");
 const photoPreview = document.getElementById("photoPreview");
 const formMessage = document.getElementById("formMessage");
 const photoHint = document.getElementById("photoHint");
+const marketplaceLink = document.getElementById("marketplaceLink");
 
 const maxPhotos = 5;
 const maxPhotoBytes = 2 * 1024 * 1024;
@@ -121,6 +122,7 @@ uploadZone.addEventListener("drop", (event) => {
 
 listingForm.addEventListener("submit", async (event) => {
   event.preventDefault();
+  marketplaceLink.hidden = true;
 
   if (selectedPhotos.length === 0) {
     showMessage("Add at least one furniture photo before saving.", "error");
@@ -133,14 +135,6 @@ listingForm.addEventListener("submit", async (event) => {
 
   try {
     const images = await Promise.all(selectedPhotos.map(readPhoto));
-    const savedListings = JSON.parse(
-      localStorage.getItem("refurnishProducts") || "[]",
-    );
-
-    if (!Array.isArray(savedListings)) {
-      throw new Error("Saved listings data is not in the expected format.");
-    }
-
     const listing = {
       id: `${Date.now()}-${Math.random().toString(36).slice(2)}`,
       name,
@@ -155,18 +149,16 @@ listingForm.addEventListener("submit", async (event) => {
       createdAt: new Date().toISOString(),
     };
 
-    localStorage.setItem(
-      "refurnishProducts",
-      JSON.stringify([...savedListings, listing]),
-    );
+    window.RefurnishProducts.add(listing);
 
     listingForm.reset();
     selectedPhotos = [];
     renderPhotoPreviews();
     showMessage(
-      `"${name}" was saved in this browser. It is not published to the online marketplace.`,
+      `"${name}" was saved and added to this browser's marketplace.`,
       "success",
     );
+    marketplaceLink.hidden = false;
   } catch (error) {
     console.error("Could not save this furniture listing.", error);
     showMessage(
