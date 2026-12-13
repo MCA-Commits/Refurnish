@@ -5,6 +5,49 @@ const loginForm = document.getElementById("loginForm");
 const errorMessage = document.getElementById("errorMessage");
 const email = document.getElementById("email");
 const remember = document.getElementById("remember");
+const adminLoginButton = document.getElementById("adminLoginButton");
+
+function rememberEmail(username) {
+    if (remember.checked) {
+        localStorage.setItem("refurnishEmail", username);
+    } else {
+        localStorage.removeItem("refurnishEmail");
+    }
+}
+
+function signInAsAdmin() {
+    const username = email.value.trim();
+    const userPassword = password.value;
+
+    errorMessage.style.color = "#c0392b";
+
+    if (!username || !userPassword) {
+        errorMessage.textContent = "Enter the admin email and password.";
+        return false;
+    }
+
+    try {
+        if (!window.RefurnishAdminAuth.signIn(username, userPassword)) {
+            errorMessage.textContent = "The admin email or password is incorrect.";
+            return false;
+        }
+    } catch (error) {
+        console.error("Could not save the admin sign-in session.", error);
+        errorMessage.textContent =
+            "Admin sign-in could not be saved in this browser. Check browser storage and try again.";
+        return false;
+    }
+
+    rememberEmail(username);
+    errorMessage.style.color = "#345c43";
+    errorMessage.textContent = "Admin sign-in successful. Opening dashboard...";
+    window.setTimeout(() => {
+        window.location.href = "adminDashboard/admin.html";
+    }, 500);
+    return true;
+}
+
+adminLoginButton.addEventListener("click", signInAsAdmin);
 
 // Restore remembered email
 window.addEventListener("DOMContentLoaded", () => {
@@ -95,28 +138,7 @@ loginForm.addEventListener("submit", (e) => {
         return;
     }
 
-    let isAdmin;
-    try {
-        isAdmin = window.RefurnishAdminAuth.signIn(username, userPassword);
-    } catch (error) {
-        console.error("Could not save the admin sign-in session.", error);
-        errorMessage.textContent =
-            "Sign-in could not be saved in this browser. Check browser storage and try again.";
-        return;
-    }
-
-    if (isAdmin) {
-        if (remember.checked) {
-            localStorage.setItem("refurnishEmail", username);
-        } else {
-            localStorage.removeItem("refurnishEmail");
-        }
-
-        errorMessage.style.color = "#345c43";
-        errorMessage.textContent = "Admin sign-in successful. Opening dashboard...";
-        window.setTimeout(() => {
-            window.location.href = "adminDashboard/admin.html";
-        }, 500);
+    if (signInAsAdmin()) {
         return;
     }
 
@@ -137,11 +159,7 @@ loginForm.addEventListener("submit", (e) => {
     }
 
     // Remember email only, never store the password
-    if (remember.checked) {
-        localStorage.setItem("refurnishEmail", username);
-    } else {
-        localStorage.removeItem("refurnishEmail");
-    }
+    rememberEmail(username);
 
     errorMessage.style.color = "#345c43";
     errorMessage.textContent =

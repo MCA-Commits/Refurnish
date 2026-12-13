@@ -218,6 +218,26 @@ body {
     transform: translateY(4px);
     box-shadow: 0 2px 0 #172d20;
 }
+
+.admin-login-btn {
+    width: 100%;
+    padding: 12px;
+    margin-top: 16px;
+    color: #345c43;
+    background: transparent;
+    border: 1px solid #345c43;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+}
+
+.admin-login-btn:hover {
+    color: white;
+    background: #345c43;
+}
+
 /* Sign up */
 .signup {
     font-size: 13px;
