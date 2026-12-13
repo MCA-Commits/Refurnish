@@ -3,70 +3,49 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>ReFurnish | Create Account</title>
+    <title>ReFurnish | Signup</title>
     <link rel="stylesheet" href="signup.css" />
   </head>
   <body>
-    <div class="background">
-      <div class="circle circle1"></div>
-      <div class="circle circle2"></div>
-      <div class="circle circle3"></div>
-    </div>
-
-    <div class="floating-icons">
-      <span>🪑</span>
-      <span>🛋️</span>
-      <span>🪴</span>
-      <span>💡</span>
-      <span>🪵</span>
-    </div>
-
     <header>
-      <a href="#" class="logo">Re<span>Furnish.</span></a>
-      <p>
-        Already have an account?
-        <a href="../login.html">Login</a>
-      </p>
+      <a href="#" class="logo">ReFurnish<span>.</span></a>
+      <p>Already have an account? <a href="login.html">Login</a></p>
     </header>
 
     <main class="container">
-      <section class="left-content">
-        <div class="tag">♻ Sustainable Living Starts Here</div>
+      <section class="intro">
+        <div class="tag">♻ Sustainable Living</div>
 
-        <h1>
-          Give Furniture<br />
-          A <span>Second Life.</span>
-        </h1>
+        <h1>Give Furniture<br />A <span>Second Life.</span></h1>
 
         <p>
-          Join a community that believes every piece of furniture deserves
-          another chance.
+          Join ReFurnish and make furniture reuse simple, affordable and
+          sustainable.
         </p>
 
-        <div class="furniture-art">
-          <div class="art-circle"></div>
-          <div class="chair">🪑</div>
-          <div class="plant">🪴</div>
-          <div class="lamp">💡</div>
+        <div class="furniture">
+          <span>🪑</span>
+          <span>🛋️</span>
+          <span>🪴</span>
         </div>
 
-        <div class="features">
-          <div>✓ Buy pre-loved furniture</div>
-          <div>✓ Sell and donate easily</div>
-          <div>✓ Make a greener tomorrow</div>
+        <div class="benefits">
+          <p>✓ Buy and sell furniture</p>
+          <p>✓ Donate unused furniture</p>
+          <p>✓ Support sustainable living</p>
         </div>
       </section>
 
       <section class="signup-card">
-        <div class="card-heading">
-          <span class="small-tag">JOIN OUR COMMUNITY</span>
+        <div class="heading">
+          <small>JOIN OUR COMMUNITY</small>
           <h2>Create Account</h2>
-          <p>Start your sustainable journey today.</p>
+          <p>Enter your details to get started.</p>
         </div>
 
         <form id="signupForm">
           <div class="input-group">
-            <label>Full Name</label>
+            <label for="name">Full Name</label>
             <input
               type="text"
               id="name"
@@ -76,7 +55,7 @@
           </div>
 
           <div class="input-group">
-            <label>Email Address</label>
+            <label for="email">Email Address</label>
             <input
               type="email"
               id="email"
@@ -86,7 +65,7 @@
           </div>
 
           <div class="input-group">
-            <label>Phone Number</label>
+            <label for="phone">Phone Number</label>
             <input
               type="tel"
               id="phone"
@@ -97,19 +76,16 @@
           </div>
 
           <div class="input-group">
-            <label>Account Type</label>
+            <label for="role">Account Type</label>
             <select id="role" required>
-              <option value="">Choose your role</option>
-              <option>Buyer</option>
-              <option>Seller</option>
-              <option>NGO</option>
-              <option>Recycler</option>
-              <option>Pickup / Transport Provider</option>
+              <option value="">Select Account Type</option>
+              <option value="customer">Customer</option>
+              <option value="admin">Admin</option>
             </select>
           </div>
 
           <div class="input-group">
-            <label>Password</label>
+            <label for="password">Password</label>
             <input
               type="password"
               id="password"
@@ -119,33 +95,29 @@
           </div>
 
           <div class="input-group">
-            <label>Confirm Password</label>
+            <label for="confirmPassword">Confirm Password</label>
             <input
               type="password"
               id="confirmPassword"
-              placeholder="Re-enter password"
+              placeholder="Re-enter your password"
               required
             />
           </div>
 
           <label class="terms">
             <input type="checkbox" id="terms" />
-            <span>I agree to the Terms & Conditions</span>
+            I agree to the Terms and Conditions
           </label>
 
-          <button type="submit" id="signupBtn">
-            Create My Account <span>→</span>
-          </button>
+          <button type="submit">Create Account <span>→</span></button>
 
-          <p id="message"></p>
+          <p id="message" aria-live="polite"></p>
         </form>
 
-        <div class="card-footer">
-          By join ReFurnish, you help reduce furniture waste.
-        </div>
+        <div class="footer">Make a greener tomorrow with ReFurnish.</div>
       </section>
     </main>
 
-    <script src="signup-animation.js"></script>
+    <script src="signup.js"></script>
   </body>
 </html>

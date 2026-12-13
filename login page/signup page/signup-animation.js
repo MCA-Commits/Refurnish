@@ -35,14 +35,14 @@ form.addEventListener("submit", function (event) {
   }
 
   if (!terms) {
-    message.textContent = "Please accept the Terms & Conditions.";
+    message.textContent = "Please accept the Terms and Conditions.";
     return;
   }
 
   message.style.color = "#36734b";
-  message.textContent = "✓ Form validated successfully!";
+  message.textContent = "✓ Signup form validated successfully!";
 
-  console.log({
+  console.log("Signup details:", {
     name,
     email,
     phone,
