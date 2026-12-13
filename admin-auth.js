@@ -1,6 +1,6 @@
 (function (global) {
   const adminEmail = "admin@refurnish.local";
-  const adminPassword = "DemoOnly-Admin-2026";
+  const adminPassword = "Demo2026";
   const sessionKey = "refurnishAdminAuthenticated";
 
   function signIn(email, password) {
