@@ -296,7 +296,13 @@ select {
     border: 1px solid var(--line);
     border-radius: 11px;
     background: var(--white);
+    cursor: pointer;
     transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.product-card:focus-visible {
+    outline: 3px solid rgba(40, 89, 67, 0.35);
+    outline-offset: 3px;
 }
 
 .product-card:hover {
@@ -414,6 +420,12 @@ select {
     padding: 55px 20px;
     color: var(--muted);
     text-align: center;
+}
+
+.storage-error {
+    margin-top: 20px;
+    color: #8a1f2d;
+    font-size: 14px;
 }
 
 .empty-state > svg {

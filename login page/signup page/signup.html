@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>ReFurnish | Signup</title>
+    <title>ReFurnish | Create Account</title>
     <link rel="stylesheet" href="signup.css" />
   </head>
   <body>
@@ -77,10 +77,9 @@
 
           <div class="input-group">
             <label for="role">Account Type</label>
-            <select id="role" required>
+            <select id="role" name="role" required>
               <option value="">Select Account Type</option>
               <option value="customer">Customer</option>
-              <option value="admin">Admin</option>
             </select>
           </div>
 
@@ -106,7 +105,7 @@
 
           <label class="terms">
             <input type="checkbox" id="terms" />
-            I agree to the Terms and Conditions
+            <span>I agree to the Terms and Conditions</span>
           </label>
 
           <button type="submit">Create Account <span>→</span></button>

@@ -1,37 +1,80 @@
-// Get the request form
+const requestParams = new URLSearchParams(window.location.search);
+const productId = requestParams.get("id");
+let product = null;
+
+try {
+  if (productId) {
+    product = window.RefurnishProducts.getAll().find(
+      (item) => String(item.id) === productId,
+    );
+  } else if (requestParams.has("name")) {
+    product = Object.fromEntries(
+      ["name", "category", "price", "location", "condition", "image"].map(
+        (key) => [key, requestParams.get(key) || ""],
+      ),
+    );
+  }
+} catch (error) {
+  console.error("Could not load the selected furniture listing.", error);
+}
+
+if (product) {
+  document.getElementById("furnitureName").textContent = product.name;
+  document.getElementById("furniturePrice").textContent =
+    new Intl.NumberFormat("en-IN", {
+      style: "currency",
+      currency: "INR",
+      maximumFractionDigits: 0,
+    }).format(Number(product.price) || 0);
+  document.getElementById("furnitureCategory").textContent = product.category;
+  document.getElementById("furnitureCondition").textContent =
+    product.condition;
+  document.getElementById("furnitureLocation").textContent = product.location;
+  document.getElementById("furnitureDescription").textContent =
+    product.description || "No additional description was provided.";
+
+  const image = document.getElementById("furnitureImage");
+  image.src = product.image;
+  image.alt = product.alt || product.name;
+  document.title = `${product.name} | ReFurnish`;
+} else {
+  document.getElementById("furnitureName").textContent =
+    "No furniture selected";
+  document.getElementById("furniturePrice").textContent = "";
+  document.getElementById("furnitureDescription").textContent =
+    "Choose a product from the marketplace to view its details and send a request.";
+  document.getElementById("requestForm").hidden = true;
+}
+
+const currentUser = window.RefurnishUserSession.getCurrentUser();
+if (currentUser) {
+  document.getElementById("name").value = currentUser.name;
+  document.getElementById("email").value = currentUser.email || "";
+}
 
 document
   .getElementById("requestForm")
   .addEventListener("submit", function (event) {
-    // Prevent page refresh
     event.preventDefault();
 
-    // Get user details
-    let name = document.getElementById("name").value;
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const phone = document.getElementById("phone").value.trim();
+    const type = document.getElementById("type").value;
+    const description = document.getElementById("description").value.trim();
 
-    let email = document.getElementById("email").value;
+    document.getElementById("message").textContent =
+      `Thank you ${name}! Your ${type} request for ${product.name} has been submitted successfully.`;
 
-    let phone = document.getElementById("phone").value;
+    console.log({
+      productId: product.id || productId || null,
+      product: product.name,
+      name,
+      email,
+      phone,
+      type,
+      description,
+    });
 
-    let type = document.getElementById("type").value;
-
-    let description = document.getElementById("description").value;
-
-    // Display success message
-    document.getElementById("message").innerHTML =
-      "Thank you " +
-      name +
-      "! Your " +
-      type +
-      " request has been submitted successfully.";
-
-    // Display request details in console
-    console.log("Name: " + name);
-    console.log("Email: " + email);
-    console.log("Phone: " + phone);
-    console.log("Request Type: " + type);
-    console.log("Message: " + description);
-
-    // Clear form after submission
-    document.getElementById("requestForm").reset();
+    this.reset();
   });

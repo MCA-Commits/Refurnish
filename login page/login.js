@@ -15,7 +15,6 @@ window.addEventListener("DOMContentLoaded", () => {
         remember.checked = true;
     }
 });
-
 // Show / Hide Password
 togglePassword.addEventListener("click", () => {
     if (password.type === "password") {
@@ -28,7 +27,6 @@ togglePassword.addEventListener("click", () => {
         togglePassword.setAttribute("aria-label", "Show password");
     }
 });
-
 // 3D Mouse Movement
 loginCard.addEventListener("mousemove", (e) => {
     if (window.matchMedia("(pointer: coarse)").matches) return;
@@ -47,32 +45,24 @@ loginCard.addEventListener("mousemove", (e) => {
     loginCard.style.transform =
         `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
 });
-
 // Reset card position
 loginCard.addEventListener("mouseleave", () => {
     loginCard.style.transform =
         "rotateX(0deg) rotateY(0deg)";
 });
-
 // Glowing cursor
 const cursor = document.querySelector(".cursor-glow");
-
 document.addEventListener("mousemove", (e) => {
     if (window.matchMedia("(pointer: coarse)").matches) return;
-
     cursor.style.display = "block";
     cursor.style.left = e.clientX + "px";
     cursor.style.top = e.clientY + "px";
-
     // Create cursor trail
     const dot = document.createElement("div");
-
     dot.className = "trail-dot";
     dot.style.left = e.clientX + "px";
     dot.style.top = e.clientY + "px";
-
     document.body.appendChild(dot);
-
     setTimeout(() => {
         dot.remove();
     }, 700);
@@ -105,6 +95,22 @@ loginForm.addEventListener("submit", (e) => {
         return;
     }
 
+    let currentUser;
+    try {
+        currentUser = window.RefurnishUserSession.signIn(username);
+    } catch (error) {
+        console.error("Could not load the saved user profile.", error);
+        errorMessage.textContent =
+            "Your saved profile could not be loaded. Check browser storage and try again.";
+        return;
+    }
+
+    if (!currentUser) {
+        errorMessage.textContent =
+            "No registered profile was found. Please create an account first.";
+        return;
+    }
+
     // Remember email only, never store the password
     if (remember.checked) {
         localStorage.setItem("refurnishEmail", username);
@@ -114,7 +120,11 @@ loginForm.addEventListener("submit", (e) => {
 
     errorMessage.style.color = "#345c43";
     errorMessage.textContent =
-        "Input validated! Connect your backend to complete login.";
+        `Welcome back, ${currentUser.name}! Returning to the home page...`;
+
+    window.setTimeout(() => {
+        window.location.href = "../index.html";
+    }, 1000);
 });
 
 // Forgot Password

@@ -10,12 +10,18 @@ form.addEventListener("submit", function (event) {
   const role = document.getElementById("role").value;
   const password = document.getElementById("password").value;
   const confirmPassword = document.getElementById("confirmPassword").value;
+
   const terms = document.getElementById("terms").checked;
 
   message.style.color = "#d9534f";
 
   if (!name || !email || !phone || !role || !password || !confirmPassword) {
     message.textContent = "Please fill all the fields.";
+    return;
+  }
+
+  if (role !== "customer") {
+    message.textContent = "Please select Customer account.";
     return;
   }
 
@@ -35,17 +41,17 @@ form.addEventListener("submit", function (event) {
   }
 
   if (!terms) {
-    message.textContent = "Please accept the Terms and Conditions.";
+    message.textContent = "Please accept Terms and Conditions.";
     return;
   }
 
   message.style.color = "#36734b";
   message.textContent = "✓ Signup form validated successfully!";
 
-  console.log("Signup details:", {
-    name,
-    email,
-    phone,
-    role,
+  console.log("Customer Details:", {
+    name: name,
+    email: email,
+    phone: phone,
+    role: role,
   });
 });
