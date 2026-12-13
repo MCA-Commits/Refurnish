@@ -8,9 +8,25 @@
     <link rel="stylesheet" href="admin.css">
 </head>
 <body>
+    <main class="admin-login" id="adminLogin">
+        <form class="admin-login-card" id="adminLoginForm">
+            <a class="admin-login-brand" href="../../index.html">ReFurnish</a>
+            <h1>Administrator sign in</h1>
+            <p>Sign in to continue to the admin dashboard.</p>
+
+            <label for="adminEmail">Admin email</label>
+            <input id="adminEmail" name="email" type="email" autocomplete="username" required>
+
+            <label for="adminPassword">Password</label>
+            <input id="adminPassword" name="password" type="password" autocomplete="current-password" required>
+
+            <button type="submit">Sign in</button>
+            <p class="admin-login-message" id="adminLoginMessage" role="alert" aria-live="polite"></p>
+        </form>
+    </main>
 
     <!-- Sidebar -->
-    <aside class="sidebar">
+    <aside class="sidebar" id="adminSidebar" hidden>
         <h2>♻ ReFurnish</h2>
 
         <nav>
@@ -29,7 +45,7 @@
     </aside>
 
     <!-- Main Content -->
-    <main class="main-content">
+    <main class="main-content" id="adminMain" hidden>
 
         <header>
             <h1 id="pageTitle">Admin Dashboard</h1>

@@ -1,8 +1,51 @@
+const ADMIN_EMAIL = "admin@refurnish.local";
+const ADMIN_PASSWORD = "DemoOnly-Admin-2026";
+const adminLogin = document.getElementById("adminLogin");
+const adminLoginForm = document.getElementById("adminLoginForm");
+const adminLoginMessage = document.getElementById("adminLoginMessage");
+const adminSidebar = document.getElementById("adminSidebar");
+const adminMain = document.getElementById("adminMain");
+const adminSessionKey = "refurnishAdminAuthenticated";
 
 // Navigation between sections
 const adminListings = document.getElementById("adminListings");
 const adminListingCount = document.getElementById("adminListingCount");
 const adminStorageMessage = document.getElementById("adminStorageMessage");
+
+function showAdminDashboard() {
+    adminLogin.hidden = true;
+    adminSidebar.hidden = false;
+    adminMain.hidden = false;
+    renderAdminListings();
+}
+
+adminLoginForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+
+    const email = document.getElementById("adminEmail").value.trim();
+    const password = document.getElementById("adminPassword").value;
+
+    if (email.toLocaleLowerCase() !== ADMIN_EMAIL || password !== ADMIN_PASSWORD) {
+        adminLoginMessage.textContent = "The admin email or password is incorrect.";
+        return;
+    }
+
+    try {
+        window.sessionStorage.setItem(adminSessionKey, "true");
+    } catch (error) {
+        console.error("Could not save the admin sign-in session.", error);
+        adminLoginMessage.textContent =
+            "Sign-in could not be saved in this browser. Check browser storage and try again.";
+        return;
+    }
+
+    adminLoginMessage.textContent = "";
+    showAdminDashboard();
+});
+
+if (window.sessionStorage.getItem(adminSessionKey) === "true") {
+    showAdminDashboard();
+}
 
 function showSection(sectionId, element) {
 
@@ -122,8 +165,6 @@ function updateStatus(button, status) {
 
     alert("Status updated successfully: " + status);
 }
-
-
 // Block and Unblock Users
 function toggleUser(button) {
 
@@ -155,9 +196,11 @@ function logout() {
     );
 
     if (confirmLogout) {
-        window.location.href = "../login.html";
+        window.sessionStorage.removeItem(adminSessionKey);
+        adminLoginForm.reset();
+        adminLoginMessage.textContent = "";
+        adminSidebar.hidden = true;
+        adminMain.hidden = true;
+        adminLogin.hidden = false;
     }
 }
-
-renderAdminListings();
-
