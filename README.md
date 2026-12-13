@@ -92,10 +92,11 @@ Product listings are stored in the browser's `localStorage` under the
 profile, but does not publish or synchronize them across devices or users. A
 shared online marketplace requires a backend and database.
 
-The admin page has a demo-only sign-in gate. Its sample credentials are defined
-in `login page/adminDashboard/admin.js`; because this is a static client-side
-project, the credentials are visible in source and are not suitable for
-production access control.
+The login page accepts demo admin credentials and opens the admin dashboard.
+The credentials are defined in `admin-auth.js`; because this is a static
+client-side project, they are visible in source and are not suitable for
+production access control. The admin page also keeps its own sign-in gate for
+direct access.
 
 ## Run locally
 

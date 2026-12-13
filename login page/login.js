@@ -95,6 +95,31 @@ loginForm.addEventListener("submit", (e) => {
         return;
     }
 
+    let isAdmin;
+    try {
+        isAdmin = window.RefurnishAdminAuth.signIn(username, userPassword);
+    } catch (error) {
+        console.error("Could not save the admin sign-in session.", error);
+        errorMessage.textContent =
+            "Sign-in could not be saved in this browser. Check browser storage and try again.";
+        return;
+    }
+
+    if (isAdmin) {
+        if (remember.checked) {
+            localStorage.setItem("refurnishEmail", username);
+        } else {
+            localStorage.removeItem("refurnishEmail");
+        }
+
+        errorMessage.style.color = "#345c43";
+        errorMessage.textContent = "Admin sign-in successful. Opening dashboard...";
+        window.setTimeout(() => {
+            window.location.href = "adminDashboard/admin.html";
+        }, 500);
+        return;
+    }
+
     let currentUser;
     try {
         currentUser = window.RefurnishUserSession.signIn(username);

@@ -1,11 +1,8 @@
-const ADMIN_EMAIL = "admin@refurnish.local";
-const ADMIN_PASSWORD = "DemoOnly-Admin-2026";
 const adminLogin = document.getElementById("adminLogin");
 const adminLoginForm = document.getElementById("adminLoginForm");
 const adminLoginMessage = document.getElementById("adminLoginMessage");
 const adminSidebar = document.getElementById("adminSidebar");
 const adminMain = document.getElementById("adminMain");
-const adminSessionKey = "refurnishAdminAuthenticated";
 
 // Navigation between sections
 const adminListings = document.getElementById("adminListings");
@@ -25,13 +22,9 @@ adminLoginForm.addEventListener("submit", (event) => {
     const email = document.getElementById("adminEmail").value.trim();
     const password = document.getElementById("adminPassword").value;
 
-    if (email.toLocaleLowerCase() !== ADMIN_EMAIL || password !== ADMIN_PASSWORD) {
-        adminLoginMessage.textContent = "The admin email or password is incorrect.";
-        return;
-    }
-
+    let signedIn;
     try {
-        window.sessionStorage.setItem(adminSessionKey, "true");
+        signedIn = window.RefurnishAdminAuth.signIn(email, password);
     } catch (error) {
         console.error("Could not save the admin sign-in session.", error);
         adminLoginMessage.textContent =
@@ -39,11 +32,16 @@ adminLoginForm.addEventListener("submit", (event) => {
         return;
     }
 
+    if (!signedIn) {
+        adminLoginMessage.textContent = "The admin email or password is incorrect.";
+        return;
+    }
+
     adminLoginMessage.textContent = "";
     showAdminDashboard();
 });
 
-if (window.sessionStorage.getItem(adminSessionKey) === "true") {
+if (window.RefurnishAdminAuth.isAuthenticated()) {
     showAdminDashboard();
 }
 
@@ -196,7 +194,7 @@ function logout() {
     );
 
     if (confirmLogout) {
-        window.sessionStorage.removeItem(adminSessionKey);
+        window.RefurnishAdminAuth.signOut();
         adminLoginForm.reset();
         adminLoginMessage.textContent = "";
         adminSidebar.hidden = true;
